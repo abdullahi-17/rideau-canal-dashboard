@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rideau Canal Skateway | Sensor dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="/chart.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><svg width="38" height="32" viewBox="0 0 38 32" aria-hidden="true">
+    <path stroke="#74e2d6" stroke-width="3" fill="none" d="M1 9Q10 1 19 7T37 5M1 17Q10 9 19 15T37 13M1 25Q10 17 19 23T37 21"/>
+  </svg>Rideau Canal Skateway</div>
+  <span>Ottawa, ON &nbsp; / &nbsp; Simulation</span>
+</div></header>
+<main>
+  <div class="row">
+    <div><h1>Ice conditions</h1><p id="status" role="status">Checking sensor data…</p></div>
+    <p id="checked"></p>
+  </div>
+  <section id="cards" aria-label="Latest five-minute readings"></section>
+  <template id="card">
+    <article>
+      <div class="row"><h2></h2><strong></strong></div>
+      <p>Average ice thickness</p>
+      <div class="ice"><b></b> cm</div>
+      <dl>
+        <div><dt>Avg. surface temperature</dt><dd></dd></div>
+        <div><dt>Avg. air temperature</dt><dd></dd></div>
+        <div><dt>Max. snow accumulation</dt><dd></dd></div>
+      </dl>
+      <small></small>
+    </article>
+  </template>
+  <div class="row trends"><h2>Last hour</h2><p>5-minute windows · Ottawa time</p></div>
+  <div id="legend"></div>
+  <p id="empty" hidden>No readings in the last hour.</p>
+  <section id="charts" aria-label="Historical trends" hidden>
+    <article><h3>Average ice thickness (cm)</h3><div class="plot"><canvas id="ice" role="img" aria-label="Ice thickness by location"></canvas></div></article>
+    <article><h3>Average surface temperature (°C)</h3><div class="plot"><canvas id="temp" role="img" aria-label="Surface temperature by location"></canvas></div></article>
+  </section>
+  <footer>Simulated readings for CST8916. Check official skating conditions before visiting.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.45 system-ui, sans-serif; color: #122f43; background: #f1f6f8; }
+header { background: #102f43; color: white; }
+main, .bar { width: min(1160px, 92%); margin: auto; }
+.bar, .row, dl div, .brand, #legend { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.bar { padding: 18px 0; font-size: .88rem; color: #c7e1ec; }
+.brand { font-size: 1.1rem; font-weight: 650; color: white; }
+main { padding: 32px 0; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1 { font-size: clamp(2rem,4vw,2.7rem); letter-spacing: -.045em; }
+h2 { font-size: 1.28rem; letter-spacing: -.025em; }
+h3 { font-size: 1rem; }
+p, small, footer, dt { color: #496376; font-size: .9rem; }
+#status { font-weight: 600; }
+#cards, #charts { display: grid; gap: 18px; margin-top: 20px; }
+#cards { grid-template-columns: repeat(3,1fr); }
+#charts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#charts[hidden] { display: none; }
+article { background: white; border: 1px solid #d7e3ea; border-radius: 16px; padding: 22px; min-width: 0; }
+strong { padding: 5px 12px; border-radius: 20px; font-size: .82rem; background: #edf2f5; }
+.Safe { background: #d5f5e6; color: #006347; }
+.Caution { background: #fff0c6; color: #804800; }
+.Unsafe { background: #ffe3e3; color: #a12030; }
+article p { margin-top: 20px; }
+.ice { color: #496376; font-size: 1.25rem; }
+b { font-size: 2.8rem; color: #122f43; letter-spacing: -.045em; }
+dl { border-block: 1px solid #e1eaf0; padding: 8px 0; margin: 12px 0; }
+dl div { padding: 5px 0; }
+dd { font-weight: 600; }
+.trends { margin-top: 32px; }
+.trends h2 { font-size: 1.6rem; }
+#legend { justify-content: flex-start; gap: 18px; font-size: .9rem; margin-top: 8px; }
+#legend span::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--line); margin-right: 6px; }
+.plot { position: relative; height: 220px; margin-top: 14px; }
+footer { margin-top: 24px; }
+@media (max-width: 940px) {
+  #cards, #charts { grid-template-columns: minmax(0,1fr); }
+  article { padding: 18px; }
+  main { padding-top: 18px; }
+}
