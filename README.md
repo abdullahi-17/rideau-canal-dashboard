@@ -29,10 +29,18 @@ The two Chart.js graphs show average ice thickness and surface temperature over 
 
 ## Azure App Service setup
 
-1. Create a Linux web app with a supported Node.js runtime and select the project's resource group.
-2. In the app's environment variables, add COSMOS_ENDPOINT and COSMOS_KEY using the same read-only credentials as the local server. Save the changes.
-3. Connect the dashboard repository in Deployment Center and select the main branch. Configure the build to install the dependencies from package-lock.json.
-4. Set the startup command to `npm start`. After deployment, open the app's default domain and check both the dashboard and `/api/readings`.
+The [deployed dashboard](https://rideau-8916-ao.azurewebsites.net/) uses the free F1 plan in Sweden Central. The student subscription had no F1 quota in France Central.
+
+1. Create a Linux web app with Node.js 22 LTS and HTTPS enabled. This project uses `rideau-8916-ao` in the `cst8916-final` resource group.
+2. Under Environment variables, set COSMOS_ENDPOINT and COSMOS_KEY using the same read-only credentials as the local server. Set SCM_DO_BUILD_DURING_DEPLOYMENT to `true` so Azure installs dependencies. Save the settings.
+3. Sign in with Azure CLI. From the dashboard repository, package the committed application files and deploy the ZIP. These commands target the existing project app.
+
+```sh
+git archive --format zip -o /tmp/dashboard8916.zip HEAD server.js package.json package-lock.json public
+az webapp deploy -g cst8916-final -n rideau-8916-ao --src-path /tmp/dashboard8916.zip --type zip
+```
+
+4. Open the app and check [the API](https://rideau-8916-ao.azurewebsites.net/api/readings). During a live run, compare each card's window time with the newest result in Cosmos DB.
 
 ## Troubleshooting
 
@@ -42,4 +50,4 @@ The two Chart.js graphs show average ice thickness and surface temperature over 
 
 ## AI assistance
 
-OpenAI Codex drafted the dashboard code and instructions and tested the local API and browser using the project's stored readings. The browser tests also used temporary responses to check empty data and request failures.
+OpenAI Codex drafted the dashboard code and instructions and tested the local and deployed dashboards using the project's stored readings. The browser tests also used temporary responses to check empty data and request failures.
